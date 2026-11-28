@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voskey Yerevan — Интервью и материалы</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #161616;
+      --muted: #5c5c5c;
+      --line: #e2dfd7;
+      --accent: #b8332a;
+      --accent-soft: #f9eceb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Profile Header */
+    .profile-hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 36px 0 28px;
+    }
+
+    .profile-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-handle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .profile-bio {
+      margin-top: 16px;
+      max-width: 740px;
+      color: #2b2b2b;
+      font-size: 15px;
+    }
+
+    .ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .ig-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Feed Grid */
+    main {
+      padding: 32px 0 64px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .count-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      border-color: #c8c3b8;
+    }
+
+    .card-cover {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #eae7df;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+
+    .card-role {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .card-excerpt {
+      font-size: 14px;
+      color: #2f2f2f;
+      margin-top: 10px;
+    }
+
+    .card-quote {
+      border-left: 3px solid var(--accent);
+      font-style: italic;
+      font-size: 13.5px;
+      color: #222;
+      background: #faf9f6;
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .read-link {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Modal Reader */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .modal-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .modal-body {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 15px;
+      color: #222;
+    }
+
+    .qa-item {
+      background: #faf9f6;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .slide-figure {
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #faf9f6;
+    }
+
+    .slide-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .modal-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="profile-hero">
+    <div class="container">
+      <div class="profile-top">
+        <div class="profile-identity">
+          <div class="avatar">VK</div>
+          <div>
+            <h1 class="brand-title">Voskey Yerevan</h1>
+            <p class="brand-handle">@voskey_yerevan · Ереван</p>
+          </div>
+        </div>
+        <a
+          class="ig-btn"
+          href="https://www.instagram.com/voskey_yerevan?hvrq=d2FqNm9jY3ljanNs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram @voskey_yerevan ↗
+        </a>
+      </div>
+      <p class="profile-bio">
+        Армянское медиа, где стиль встречается с содержанием. Интервью, обзоры, подборки. Бренд одежды: @voskeywear
+      </p>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Категории материалов">
+    <div class="container">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="Все материалы">Все материалы</button>
+        <button class="tab-btn" data-category="Интервью">Интервью</button>
+        <button class="tab-btn" data-category="Репортажи">Репортажи</button>
+        <button class="tab-btn" data-category="Обзоры">Обзоры</button>
+        <button class="tab-btn" data-category="Подборы">Подборы</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="section-heading">
+      <h2 id="activeCategoryHeading">Все материалы</h2>
+      <span class="count-label" id="itemsCount"></span>
+    </div>
+    <div class="grid" id="articlesGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modalBadge">Интервью</span>
+          <h3 class="modal-title" id="modalTitle" style="margin-top: 8px;"></h3>
+          <p class="modal-sub" id="modalMeta"></p>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <span class="count-label" id="modalCredits"></span>
+        <a
+          class="ig-btn"
+          href="https://www.instagram.com/voskey_yerevan?hvrq=d2FqNm9jY3ljanNs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Открыть аккаунт в Instagram ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© Voskey Yerevan (@voskey_yerevan)</span>
+      <div class="tabs" style="padding: 0;">
+        <button class="tab-btn" data-category="Все материалы">Все материалы</button>
+        <button class="tab-btn" data-category="Интервью">Интервью</button>
+        <button class="tab-btn" data-category="Репортажи">Репортажи</button>
+        <button class="tab-btn" data-category="Обзоры">Обзоры</button>
+        <button class="tab-btn" data-category="Подборы">Подборы</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ARTICLES = [
+      {
+        id: "issue-01",
+        issue: "Выпуск № 1",
+        date: "28 апреля 2025",
+        category: "Интервью",
+        title: "Коля Степанян",
+        handle: "@koka.stepanyan",
+        role: "Писатель, участник Второй карабахской войны",
+        photographer: "@romanukyan",
+        location: "@rambal.koshe",
+        cover: "1/01.jpg",
+        photos: [
+          "1/02.jpg",
+          "1/03.jpg",
+          "1/04.jpg",
+          "1/05.jpg",
+          "1/06.jpg",
+          "1/07.jpg",
+          "1/08.jpg",
+          "1/09.jpg",
+          "1/10.jpg"
+        ],
+        excerpt: "Автор книги «Где. Повесть о Второй карабахской войне» (издательство Individuum). В 2020-м переехал из Москвы в Армению, втайне от родителей встал на воинский учёт и после двух недель боёв пропал без вести на 70 дней — разговор о жизни после событий книги.",
+        finalPhrase: "Попробуйте омлет с мёдом.",
+        qa: [
+          {
+            q: "Что самое раздражающее тебе говорят люди?",
+            a: "О чрезмерной осторожности окружающих, фразах «Поддержим нашего солдата, купим его книжку» (принижающих литературную ценность книги) и стирании личных границ при виде протезов."
+          },
+          {
+            q: "Какие плюсы протезов?",
+            a: "Более доброжелательное отношение и защита от обмана — например, история с ремонтом ноутбука в сервисе, где наличие протезов уберегло от навязанных переплат."
+          },
+          {
+            q: "Книга сложилась так, как ты хотел?",
+            a: "«Мне кажется, она получилась идеальной» — о непредсказуемости творчества, чтении и том, что даже в тяжёлой теме есть место тёплым человеческим отношениям, надежде и любви к жизни."
+          },
+          {
+            q: "Ты считаешь себя героем?",
+            a: "О скепсисе к слову «херос» (հերոս) после госпиталя и о том, что слова «солдат» и «писатель» для него стоят выше."
+          },
+          {
+            q: "Если бы у тебя была возможность сказать одну фразу, чтобы её услышали все армяне. Что это за фраза?",
+            a: "Отказ от пафосных призывов в пользу простого: «Попробуйте омлет с мёдом»."
+          }
+        ]
+      },
+      {
+        id: "issue-02",
+        issue: "Выпуск № 2",
+        date: "5 мая 2025",
+        category: "Интервью",
+        title: "Рубен Малаян",
+        handle: "@rubenmalayan",
+        role: "Каллиграф, художник и дизайнер",
+        photographer: "@sergey_akopyan",
+        location: "Мастерская Рубена",
+        cover: "2/01.jpg",
+        photos: [
+          "2/02.jpg",
+          "2/03.jpg",
+          "2/04.jpg",
+          "2/05.jpg",
+          "2/06.jpg",
+          "2/07.jpg",
+          "2/08.jpg",
+          "2/09.jpg",
+          "2/10.jpg"
+        ],
+        excerpt: "О том, почему каллиграфия объединяет живопись и литературу, почему в кризис людям не хватает энергии на красивое и как через школу прививать любовь к эстетике армянского письма.",
+        finalPhrase: "Армянский — язык разговора с Богом (цитата Байрона).",
+        qa: [
+          {
+            q: "Есть ли несовершенства в армянском алфавите?",
+            a: "Ощущение, что его не доделали (не обвиняя Маштоца): изначально были только монументальные заглавные буквы, а проблемы возникли позже, когда начертания стали адаптировать под скоропись и переписку."
+          },
+          {
+            q: "Что для вас каллиграфия?",
+            a: "Синтез литературы и живописи, создающий визуальную эстетику; «живая буква» на бумаге, которую не заменит диджитал-копия (как репродукция Рембрандта не заменит оригинал)."
+          },
+          {
+            q: "В чём глобальная проблема Армении?",
+            a: "Неопределённость между Востоком и Западом: хотя Маштоц изначально ориентировал письменность на Византию и христианский мир, внешние конфликты последние 40 лет мешали идти этим путём."
+          },
+          {
+            q: "И куда мы идём в итоге? / Почему не хватает времени на красивое?",
+            a: "Сравнение с картиной Брейгеля «Слепые»; когда страна в кризисе, людям не хватает энергии на эстетическое, а культуру уникального алфавита трудно сделать релевантной сегодняшней популярной культуре."
+          },
+          {
+            q: "А как учиться видеть красивое?",
+            a: "Преподавать детям в школе каллиграфию, чтобы привить любовь к эстетике армянского письма, а не показывать только некрасивые образцы; работа над книгой о смысле и истоках каллиграфии и цитата Байрона о том, что армянский — язык разговора с Богом."
+          }
+        ]
+      },
+      {
+        id: "issue-03",
+        issue: "Выпуск № 3",
+        date: "12 мая 2025",
+        category: "Интервью",
+        title: "Карен Оганнисян",
+        handle: "@artetaas",
+        role: "Создатель Kap Community, организатор культурных мероприятий",
+        photographer: "@ad__photography",
+        location: "@varpet.yerevan",
+        cover: "3/01.jpg",
+        photos: [
+          "3/02.jpg",
+          "3/03.jpg",
+          "3/04.jpg",
+          "3/05.jpg",
+          "3/06.jpg",
+          "3/07.jpg",
+          "3/08.jpg",
+          "3/09.jpg",
+          "3/10.jpg"
+        ],
+        excerpt: "После школы переехал учиться в Германию, а в 2021-м вернулся и по-новому взглянул на Ереван — разговор о личной ответственности за город, свободе молодёжи, маркете Kap Community и силе командной работы.",
+        finalPhrase: "Капов.",
+        qa: [
+          {
+            q: "Расскажи про свои отношения с Ереваном / И как часто люди понимают свою ошибку?",
+            a: "Сравнение Еревана с матерью, которая внимательно относится ко всем; личный челлендж с 1 января подходить к тем, кто мусорит, со словами «Бро, не надо» и размышления о гражданской ответственности."
+          },
+          {
+            q: "Где жить лучше, в Германии или здесь? / Есть тенденция, что молодёжь уезжает из Армении. Что ты о ней думаешь?",
+            a: "О «потолке» в Ереване и необходимости давать молодёжи свободу уехать, набраться опыта и идей за границей, чтобы потом вернуться."
+          },
+          {
+            q: "Что ваш маркет даёт людям? / Насколько Ереван реализует свой творческий потенциал?",
+            a: "Маркет лишь инструмент финансирования выставок, музыки и сообщества; желание вытащить таланты «из дома» и мотивировать их рисковать («Просто делайте, несмотря ни на что»)."
+          },
+          {
+            q: "Ты говорил, что не работал ни дня в жизни / Это что, политические амбиции?",
+            a: "О любви к своему делу, желании в будущем стать мэром Еревана ради ресурсов на культурные проекты, фестивали, молодёжь и брендинг города за рубежом."
+          },
+          {
+            q: "Ты часто бываешь в заброшенных местах Армении. Что ты чувствуешь, когда видишь их? / Если бы у тебя была возможность сказать одну фразу, чтобы её услышали все армяне. Что это за фраза?",
+            a: "О балансе между движением вперёд и сохранением исторического наследия для детей; финальный призыв: «Капов» — чтобы все были на связи, объединялись и действовали сообща, ведь командной работы не хватает, хотя в соло армяне очень сильны."
+          }
+        ]
+      },
+      {
+        id: "issue-04",
+        issue: "Выпуск № 4",
+        date: "19 мая 2025",
+        category: "Интервью",
+        title: "Мариам Хачатрян",
+        handle: "@micromariam",
+        role: "Руководительница TUMO Studios",
+        photographer: "@sliver_y",
+        location: "@tumostudios",
+        cover: "4/01.jpg",
+        photos: [
+          "4/02.jpg",
+          "4/03.jpg",
+          "4/04.jpg",
+          "4/05.jpg",
+          "4/06.jpg",
+          "4/07.jpg",
+          "4/08.jpg",
+          "4/09.jpg",
+          "4/10.jpg"
+        ],
+        excerpt: "Выросла в Тбилиси, жила в Москве, переехала в Ереван и первой открыла микробизнес в гараже — разговор о TUMO Studios, сохранении аналоговых ремёсел, новом поколении и защите исторического облика Еревана.",
+        finalPhrase: "Меняйте то, что вам не нравится. Да.",
+        qa: [
+          {
+            q: "Ты чувствуешь, что несёшь какую-то миссию?",
+            a: "В маленькой стране легче почувствовать свою ценность и сразу увидеть результат работы, в отличие от Москвы с её жёсткой конкуренцией; история запуска первого гаражного магазина декора в Ереване."
+          },
+          {
+            q: "А что с TUMO? / Вы ощущаете, что формируете новое поколение людей?",
+            a: "TUMO как первый бесплатный, инклюзивный образовательный проект из Армении, вышедший на международный уровень; сохранение аналоговых ремёсел и традиционных техник в TUMO Studios, формирование планки дизайн-образования за почти 8 лет."
+          },
+          {
+            q: "Какие характерные черты этого поколения?",
+            a: "Смелость, отсутствие комплексов, знание языков; необходимость учить их ценить бесплатные возможности и желание, чтобы после учёбы в Европе они возвращались развивать Армению."
+          },
+          {
+            q: "Как у тебя дела с Ереваном? / Кто насилует Ереван?",
+            a: "Боль за разрушение исторического облика города и снос целых районов в центре за последние 35 лет людьми, которые «просто не любят Ереван»."
+          },
+          {
+            q: "А что сейчас в срочном порядке надо сделать? / Если бы у тебя была возможность сказать одну фразу, чтобы её услышали все армяне... / А тем, кто уже в Армении?",
+            a: "Городу нужен арт-директор и пул профильных специалистов при мэрии для сохранения исторических зданий; призыв к армянам приезжать и концентрироваться на развитии своей страны, а тем, кто уже здесь: «Меняйте то, что вам не нравится. Да»."
+          }
+        ]
+      },
+      {
+        id: "issue-05",
+        issue: "Выпуск № 5",
+        date: "26 мая 2025",
+        category: "Интервью",
+        title: "Эмма Марашлян",
+        handle: "@emma_marashlyan",
+        role: "Фотограф, дизайнер, основательница Marashlyan Photo Atelier и Maison Marashlyan",
+        photographer: "@frg.le",
+        location: "@marashlyan_photo_atelier",
+        cover: "5/01.jpg",
+        photos: [
+          "5/02.jpg",
+          "5/03.jpg",
+          "5/04.jpg",
+          "5/05.jpg",
+          "5/06.jpg",
+          "5/07.jpg",
+          "5/08.jpg",
+          "5/09.jpg",
+          "5/10.jpg"
+        ],
+        excerpt: "В 2010 году вернулась в Ереван из Москвы и прошла путь от внутреннего кризиса до создания бренда, переосмысляющего армянскую культуру — разговор о передаче огня, а не пепла, насмотренности и работе без громких слов.",
+        finalPhrase: "Работайте. И меньше разбрасывайтесь словами.",
+        qa: [
+          {
+            q: "Про что бренд Marashlyan? / Сохранение традиций — всегда хорошо?",
+            a: "Про армянскую идентичность и передачу огня, а не сохранение пепла; необходимость бережно работать с этническими элементами и воспитывать вкус, чтобы не скатиться в безвкусицу."
+          },
+          {
+            q: "Зачем так много думать об идентичности? / А к какой истории мы принадлежим?",
+            a: "О личном двухлетнем кризисе самоидентификации после переезда из Москвы и понимании нашей многослойной, неспокойной и скалистой истории."
+          },
+          {
+            q: "Что с модой в Армении? / А насмотренности у нас почему нет?",
+            a: "Нехватка насмотренности из-за неторопливого ритма жизни, с одной стороны, и необходимость уезжать учиться за рубеж, чтобы возвращаться с новыми навыками, с другой."
+          },
+          {
+            q: "И как работать в таком ритме? / «Настанет момент, когда ты упрёшься в потолок»",
+            a: "Создать что-то с нуля в Армении — геройство, но «потолка» нет; стране пора перестать надеяться на «больших дядь» и начать полагаться на собственные силы."
+          },
+          {
+            q: "Какие у тебя отношения с Ереваном? / Если бы у тебя была возможность сказать одну фразу, чтобы её услышали все армяне. Что это за фраза?",
+            a: "О любви ко всей Армении за пределами столицы и радости за новое поколение, которое после потерь, включая Арцах, научилось ценить старые здания; финальный призыв: «Работайте. И меньше разбрасывайтесь словами»."
+          }
+        ]
+      },
+      {
+        id: "issue-06",
+        issue: "Выпуск № 6",
+        date: "2 июня 2025",
+        category: "Интервью",
+        title: "Арсен Галстян",
+        handle: "@arsen_galstyan",
+        role: "Дзюдоист, первый олимпийский чемпион в истории современной России (Лондон, 2012)",
+        photographer: "@hovhaness",
+        location: "Ереван",
+        cover: "6/01.jpg",
+        photos: [
+          "6/02.jpg",
+          "6/03.jpg",
+          "6/04.jpg",
+          "6/05.jpg",
+          "6/06.jpg",
+          "6/07.jpg",
+          "6/08.jpg",
+          "6/09.jpg",
+          "6/10.jpg"
+        ],
+        excerpt: "Родился в селе Неркин Кармирахпюр в Армении, вырос в Адыгее и в 2012 году завоевал первое для России золото Олимпиады в Лондоне — разговор о пути после большого спорта, дисциплине, развитии дзюдо и роли семьи.",
+        finalPhrase: "Любить свою семью.",
+        qa: [
+          {
+            q: "Чем вы сейчас занимаетесь?",
+            a: "Общественная деятельность в Федерации дзюдо России, предпринимательство, стройка и переезд с семьёй поближе к морю; убеждение, что чемпионы привыкли всё контролировать сами."
+          },
+          {
+            q: "А с дзюдо вы попрощались?",
+            a: "Присутствие в дзюдо в роли советника президента Федерации дзюдо России; работа над тем, чтобы вывести вид спорта на новый уровень, подтянуть юниорскую и юношескую сборные и дать молодёжи шанс проявить себя."
+          },
+          {
+            q: "Вы родились в Армении. Как часто бываете здесь?",
+            a: "О важности сохранять корни: приезд на турниры, мастер-классы для юных спортсменов, общение с федерацией и возвращение в родное село Неркин Кармирахпюр на границе с Азербайджаном, где похоронен отец."
+          },
+          {
+            q: "А как вообще обстоят дела со спортом в Армении? / Какие главные качества делают спортсмена великим?",
+            a: "У армянских ребят есть природная мощь, характер и желание побеждать; главные качества чемпиона — фанатизм в хорошем смысле, строгая дисциплина и любовь к своему делу."
+          },
+          {
+            q: "А что бы вы сами хотели сказать всем армянам мира?",
+            a: "Любить свою семью — потому что семья и есть наша основа и маленькое государство, с которого всё начинается."
+          }
+        ]
+      },
+      {
+        id: "issue-07",
+        issue: "Выпуск № 7",
+        date: "9 июня 2025",
+        category: "Интервью",
+        title: "Тарон и Давид",
+        handle: "@taron_petrosyann · @david.papyan",
+        role: "Авторы YouTube-канала Aha! Podcast",
+        photographer: "@sergey_akopyan",
+        location: "Ереван",
+        cover: "7/01.jpg",
+        photos: [
+          "7/02.jpg",
+          "7/03.jpg",
+          "7/04.jpg",
+          "7/05.jpg",
+          "7/06.jpg",
+          "7/07.jpg",
+          "7/08.jpg",
+          "7/09.jpg",
+          "7/10.jpg"
+        ],
+        excerpt: "Собрали более полумиллиона просмотров за три месяца благодаря естественности, честным разговорам и самоиронии — беседа о страхе запуска, свободе выбора темы и важности человеческого общения.",
+        finalPhrase: "Իրար հետ շփվեք։ (Общайтесь друг с другом.)",
+        qa: [
+          {
+            q: "В чём феномен популярности Aha! Podcast?",
+            a: "В честности и естественности без попытки строить из себя всезнающих экспертов — как разговор с друзьями за одним столом и совместный поиск ответов."
+          },
+          {
+            q: "Вам не страшно было выходить на широкую аудиторию?",
+            a: "О страхе совершить ошибку перед камерой и переломном моменте на шестом выпуске, когда пришло понимание, что в этом нет ничего страшного и можно спокойно развиваться дальше."
+          },
+          {
+            q: "Можете назвать ваш подкаст развлекательным шоу или это просветительский контент?",
+            a: "Намеренный отказ от жёстких рамок и форматов: подкаст про людей, которые любят жизнь, музыку, кино, книги и хотят обсуждать самые разные темы."
+          },
+          {
+            q: "Почему у вас так мало гостей? / Можете сделать прогноз для молодых блогеров?",
+            a: "Подкаст начинался с желания просто поговорить вдвоём о наболевшем, а гости приходят только тогда, когда возникает искренний интерес; совет молодым авторам — делать по любви, а не ради денег, и тогда даже для узкой ниши найдётся аудитория."
+          },
+          {
+            q: "У вас есть уникальная возможность обратиться ко всем армянам мира. Что бы вы сказали?",
+            a: "«Իրար հետ շփվեք» («Общайтесь друг с другом») — потому что из-за соцсетей мы всё больше отдаляемся, хотя на самом деле любим разговаривать и слушать друг друга."
+          }
+        ]
+      },
+      {
+        id: "issue-08",
+        issue: "Выпуск № 8",
+        date: "16 июня 2025",
+        category: "Интервью",
+        title: "Лусине Арутюнян",
+        handle: "@lucineharutyunyan",
+        role: "Директор Государственного Камерного хора Армении",
+        photographer: "@lusine_karapetyan",
+        location: "Ереван",
+        cover: "8/01.jpg",
+        photos: [
+          "8/02.jpg",
+          "8/03.jpg",
+          "8/04.jpg",
+          "8/05.jpg",
+          "8/06.jpg",
+          "8/07.jpg",
+          "8/08.jpg",
+          "8/09.jpg",
+          "8/10.jpg"
+        ],
+        excerpt: "Собралась поступать в медицинский, но накануне подачи документов выбрала консерваторию — разговор о том, как привить любовь к классике в эпоху TikTok, переосмыслить Комитаса и сделать академическую сцену живой.",
+        finalPhrase: "Պատրաստ ենք։ (Мы готовы.)",
+        qa: [
+          {
+            q: "Каково это быть директором Камерного хора Армении в двадцать девять лет?",
+            a: "О большом доверии и вызовах на должности, где нужно одновременно оставаться профессиональным музыкантом, защищать интересы артистов и быть строгим менеджером."
+          },
+          {
+            q: "Как заманить молодёжь на классику в эпоху тиктока?",
+            a: "Работать со вкусом, атмосферой и визуалом — не упрощая музыку, а создавая для неё правильный контекст: выводить хор из академических залов в театры, музеи и урбанистические пространства."
+          },
+          {
+            q: "Комитас — наше всё или пора уже переосмыслить?",
+            a: "Не разрывать, а переосмысливать и слушать его по-новому, особенно его европейскую сторону (Берлин, Париж, органные и хоровые сочинения), а не ограничиваться только известными миниатюрами."
+          },
+          {
+            q: "Культура без бюджетов. Где находите ресурсы для некоммерческой музыки?",
+            a: "Когда есть идея, горящие глаза и убеждённость в её ценности, спонсоры и единомышленники находятся — даже для чистого искусства без быстрой коммерческой отдачи."
+          },
+          {
+            q: "У тебя есть возможность сказать одну фразу всем армянам мира. Что это будет за фраза?",
+            a: "«Պատրաստ ենք» («Мы готовы») — как в песне на стихи Паруйра Севака, в знак готовности любить, мечтать, трудиться и брать ответственность за свою страну."
+          }
+        ]
+      },
+      {
+        id: "issue-09",
+        issue: "Выпуск № 9",
+        date: "23 июня 2025",
+        category: "Интервью",
+        title: "Валерия Айрапетян",
+        handle: "@valeriyaayrapetyan",
+        role: "Модель, инфлюенсер, актриса и основательница бренда одежды AYR",
+        photographer: "@marta_vsk",
+        location: "Ереван",
+        cover: "9/01.jpg",
+        photos: [
+          "9/02.jpg",
+          "9/03.jpg",
+          "9/04.jpg",
+          "9/05.jpg",
+          "9/06.jpg",
+          "9/07.jpg",
+          "9/08.jpg",
+          "9/09.jpg",
+          "9/10.jpg"
+        ],
+        excerpt: "Родилась и выросла в России, но с 2022 года открывает для себя Армению — разговор о жизни на два города, развитии уличного стиля в Ереване, балансе между карьерой и семьёй и мечте о большой армянской семье.",
+        finalPhrase: "Պատմություն, որը չի ավարտվել։ (История, которая не закончилась.)",
+        qa: [
+          {
+            q: "Твой маршрут «Ереван — Москва» стал образом жизни. Где ты чувствуешь себя дома?",
+            a: "Дом там, где близкие люди, а с 2022 года Армения открылась с новой стороны — по-настоящему близкой, тёплой и современной."
+          },
+          {
+            q: "В Москве ты много лет в модной индустрии. Как бы ты охарактеризовала то, что сейчас происходит с уличным стилем в Ереване?",
+            a: "Уличный стиль в Ереване стремительно растёт: молодёжь не боится проявляться и самовыражаться, а яркие молодые лица уже можно встретить даже в кампейнах крупных мировых брендов."
+          },
+          {
+            q: "Свой бренд одежды — логичный шаг для девушки с большим опытом в фэшн-сфере?",
+            a: "Личная любовь к вещам и идея создавать базовую, спокойную и качественную одежду на каждый день, которая становится фоном для личности, а не кричит логотипами."
+          },
+          {
+            q: "Какая ты вне камеры?",
+            a: "Чувствительная и закрытая вне соцсетей, старающаяся сохранять баланс между работой и личным, ставить семью на первое место и защищать свои личные границы."
+          },
+          {
+            q: "Если бы у тебя была возможность обратиться ко всем армянам, что бы ты сказала?",
+            a: "«Պատմություն, որը չի ավարտվել» («История, которая не закончилась») — о желании продолжать свою историю и мечте о большой и дружной армянской семье."
+          }
+        ]
+      },
+      {
+        id: "issue-10",
+        issue: "Выпуск № 10",
+        date: "30 июня 2025",
+        category: "Интервью",
+        title: "Татев Навасардян",
+        handle: "@tatevnavasardyan_art",
+        role: "Художница, работающая с тканями, нитями и текстурой",
+        photographer: "@hayk_vahan",
+        location: "Ереван",
+        cover: "10/01.jpg",
+        photos: [
+          "10/02.jpg",
+          "10/03.jpg",
+          "10/04.jpg",
+          "10/05.jpg",
+          "10/06.jpg",
+          "10/07.jpg",
+          "10/08.jpg",
+          "10/09.jpg",
+          "10/10.jpg"
+        ],
+        excerpt: "В юности выбрала медицину вместо художественной школы, но спустя годы вернулась к искусству через работу с текстилем — разговор о ремесле, медитативности нити и материальной памяти.",
+        finalPhrase: "Изучайте историю.",
+        qa: [
+          {
+            q: "У тебя нет классического художественного образования. Ты шла к искусству не по правилам?",
+            a: "Занятия рисунком в детстве, поступление на факультет общей медицины в 16 лет, рождение детей и возвращение к искусству через интуицию, смелость и внутренний отклик без оглядки на правила."
+          },
+          {
+            q: "Твои работы создаются из тканей, нитей, обрезков. Как ты пришла к такому необычному языку? / Когда ты прикасаешься к ткани, что ты ищешь?",
+            a: "Открытие возможностей текстиля во время арт-резиденции в TUMO Studios в 2018 году: тактильность, история в каждой нити и поиск эмоциональной связи и внутреннего равновесия в процессе работы."
+          },
+          {
+            q: "Искусство — это способ убежать от реальности или способ её переработать?",
+            a: "И побег в мир красок и текстур в трудные моменты, и переработка реальности через символы — как серия «Наследие» о корнях, культурной памяти и любви к родине."
+          },
+          {
+            q: "Как чувствует себя художник в сегодняшнем Ереване? Чего не хватает арт-сцене?",
+            a: "Оживление художественной среды и выход за рамки традиционных галерей при нехватке арт-критики, свежих кураторских идей и образовательных инициатив для понимания современного искусства."
+          },
+          {
+            q: "Что бы ты сказала всем армянам мира?",
+            a: "«Изучайте историю» — потому что прошлое содержит ответы на вопросы настоящего, помогает осознать свою идентичность и избежать повторения ошибок."
+          }
+        ]
+      }
+    ];
+
+    const gridEl = document.getElementById("articlesGrid");
+    const countEl = document.getElementById("itemsCount");
+    const headingEl = document.getElementById("activeCategoryHeading");
+    const modalEl = document.getElementById("articleModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    let currentCategory = "Все материалы";
+
+    function renderArticles() {
+      const filtered =
+        currentCategory === "Все материалы"
+          ? ARTICLES
+          : ARTICLES.filter((item) => item.category === currentCategory);
+
+      headingEl.textContent = currentCategory;
+      countEl.textContent = `Материалов: ${filtered.length}`;
+
+      if (!filtered.length) {
+        gridEl.innerHTML =
+          '<div class="card"><div class="card-content"><p class="card-role">В этой категории пока нет добавленных публикаций.</p></div></div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card" data-id="${item.id}">
+            ${item.cover ? `<img class="card-cover" src="${item.cover}" alt="${item.title}" loading="lazy" />` : ""}
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span class="badge">${item.category}</span>
+                  <span>${item.issue} · ${item.date}</span>
+                </div>
+                <h3 class="card-title">${item.title} (${item.handle})</h3>
+                <p class="card-role">${item.role}</p>
+                <p class="card-excerpt">${item.excerpt}</p>
+              </div>
+              <blockquote class="card-quote">«${item.finalPhrase}»</blockquote>
+              <div class="card-footer">
+                <span>${item.location}</span>
+                <span class="read-link">Читать полностью →</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      gridEl.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+      });
+    }
+
+    function openModal(id) {
+      const item = ARTICLES.find((a) => a.id === id);
+      if (!item) return;
+
+      document.getElementById("modalBadge").textContent = item.category;
+      document.getElementById("modalTitle").textContent = `${item.title} (${item.handle})`;
+      document.getElementById("modalMeta").textContent = `${item.issue} · ${item.date} · ${item.role}`;
+      document.getElementById("modalCredits").textContent = `Фото: ${item.photographer} · Локация: ${item.location}`;
+
+      const photos = Array.isArray(item.photos) ? item.photos : [];
+      const blocks = [];
+
+      if (item.cover) {
+        blocks.push(`
+          <figure class="slide-figure">
+            <img src="${item.cover}" alt="${item.title} — обложка" loading="lazy" />
+          </figure>
+        `);
+      }
+
+      blocks.push(`<p>${item.excerpt}</p>`);
+
+      item.qa.forEach((entry, idx) => {
+        blocks.push(`
+          <div class="qa-item">
+            <div class="qa-q">${entry.q}</div>
+            <div>${entry.a}</div>
+          </div>
+        `);
+        const photo1 = photos[idx * 2];
+        const photo2 = photos[idx * 2 + 1];
+        if (photo1) {
+          blocks.push(`
+            <figure class="slide-figure">
+              <img src="${photo1}" alt="${item.title}" loading="lazy" />
+            </figure>
+          `);
+        }
+        if (photo2) {
+          blocks.push(`
+            <figure class="slide-figure">
+              <img src="${photo2}" alt="${item.title}" loading="lazy" />
+            </figure>
+          `);
+        }
+      });
+
+      const usedCount = item.qa.length * 2;
+      for (let i = usedCount; i < photos.length; i++) {
+        blocks.push(`
+          <figure class="slide-figure">
+            <img src="${photos[i]}" alt="${item.title}" loading="lazy" />
+          </figure>
+        `);
+      }
+
+      blocks.push(`<blockquote class="card-quote"><strong>Финальная фраза:</strong> «${item.finalPhrase}»</blockquote>`);
+
+      document.getElementById("modalBody").innerHTML = blocks.join("");
+      modalEl.classList.add("open");
+    }
+
+    function closeModal() {
+      modalEl.classList.remove("open");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentCategory = btn.dataset.category;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.category === currentCategory);
+        });
+        renderArticles();
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderArticles();
+  </script>
+</body>
+</html>
