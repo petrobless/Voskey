@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voskey Yerevan — архив</title>
+<style>
+:root{--bg:#f6f4ef;--paper:#fff;--ink:#171717;--muted:#666;--line:#e4e0d8;--accent:#b8332a;--soft:#f9eceb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1120px;margin:auto;padding:0 20px}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:36px 0 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.identity{display:flex;align-items:center;gap:18px}
+.avatar{width:68px;height:68px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:850;font-size:19px}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.15;margin:0;font-weight:850;letter-spacing:-.03em}
+.handle{color:var(--muted);font-size:14px;margin-top:3px}
+.bio{max-width:740px;margin:17px 0 0;color:#333;font-size:15px}
+.ig{background:var(--ink);color:#fff;padding:11px 17px;border-radius:30px;font-weight:650;font-size:14px;transition:background .18s}
+.ig:hover{background:var(--accent)}
+nav{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:11px 0}
+.tab{border:1px solid var(--line);background:transparent;padding:8px 15px;border-radius:30px;white-space:nowrap;font-weight:650;cursor:pointer;font-size:14px;color:var(--ink);transition:all .18s}
+.tab:hover{border-color:var(--ink)}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:32px 0 65px}
+.section{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px}
+.section h2{font-size:22px;margin:0}
+.count{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px #0000000d;border-color:#c8c3b8}
+.cover{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eae7df;border-bottom:1px solid var(--line)}
+.content{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex-grow:1}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.badge{background:var(--soft);color:var(--accent);border-radius:20px;padding:4px 10px;font-weight:750}
+h3{font-size:20px;line-height:1.3;margin:8px 0 0;font-weight:800}
+.role{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.desc{font-size:14px;color:#2f2f2f;margin:10px 0 0;line-height:1.55}
+.quote{margin:0;border-left:3px solid var(--accent);font-style:italic;font-size:13.5px;color:#222;background:#faf9f6;padding:10px 12px;border-radius:0 8px 8px 0}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+.read{font-weight:750;color:var(--ink);white-space:nowrap}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;color:var(--muted)}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+.backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:18px;overflow:auto}
+.backdrop.open{display:flex;justify-content:center;align-items:flex-start}
+.modal{background:var(--paper);width:min(820px,100%);max-height:calc(100dvh - 36px);border-radius:17px;padding:22px;margin:auto;box-shadow:0 24px 60px #0004;display:flex;flex-direction:column;overflow:hidden}
+.modalhead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;position:relative;flex:none;background:var(--paper);padding:2px 0 15px;z-index:2;border-bottom:1px solid var(--line)}
+.modalhead h2{font-size:23px;margin:6px 0 0;line-height:1.25}
+.modalsub{font-size:13.5px;color:var(--muted);margin:5px 0 0}
+.close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--bg);font-size:20px;cursor:pointer;flex:none}
+.pages{display:grid;gap:15px;overflow-y:auto;overscroll-behavior:contain;padding:14px 2px 8px;min-height:0}
+.pages p{margin:0;font-size:15px;color:#222}
+.pages figure{margin:0}
+.pages img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.modal-credits{font-size:13px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:600px){
+  header{padding:25px 0}
+  .container{padding:0 15px}
+  .grid{grid-template-columns:1fr;gap:16px}
+  .content{padding:16px;gap:12px}
+  .modal{padding:14px;max-height:calc(100dvh - 24px)}
+}
+</style>
+</head>
+<body>
+<header><div class="container">
+  <div class="top">
+    <div class="identity"><div class="avatar">VK</div><div><h1>Voskey Yerevan</h1><div class="handle">@voskey_yerevan · Ереван</div></div></div>
+    <a class="ig" href="https://www.instagram.com/voskey_yerevan/" target="_blank" rel="noopener noreferrer">Instagram @voskey_yerevan ↗</a>
+  </div>
+  <p class="bio">Армянское медиа, где стиль встречается с содержанием. Интервью, репортажи, обзоры и подборки. Бренд одежды: @voskeywear</p>
+</div></header>
+
+<nav><div class="container"><div class="tabs" id="tabs">
+  <button class="tab active" data-filter="Все материалы">Все материалы</button>
+  <button class="tab" data-filter="Интервью">Интервью</button>
+  <button class="tab" data-filter="Репортажи">Репортажи</button>
+  <button class="tab" data-filter="Обзоры">Обзоры</button>
+  <button class="tab" data-filter="Подборки">Подборки</button>
+</div></div></nav>
+
+<main class="container">
+  <div class="section"><h2 id="heading">Все материалы</h2><span class="count" id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>В этом разделе пока нет добавленных материалов.</div>
+</main>
+
+<footer><div class="container">© Voskey Yerevan (@voskey_yerevan)</div></footer>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <section class="modal">
+    <div class="modalhead">
+      <div>
+        <span class="badge" id="modalBadge">Интервью</span>
+        <h2 id="modalTitle">Интервью</h2>
+        <p class="modalsub" id="modalSub"></p>
+      </div>
+      <button class="close" id="close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="pages" id="pages"></div>
+  </section>
+</div>
+
+<script>
+/* Выпуск 19 намеренно исключён. Папки с фотографиями (1–25) лежат рядом с index.html. */
+const INTERVIEWS = [
+  {
+    n: 1,
+    date: "28 апреля 2025",
+    title: "Коля Степанян",
+    handle: "@koka.stepanyan",
+    role: "Писатель, участник Второй карабахской войны",
+    excerpt: "Автор книги «Где. Повесть о Второй карабахской войне» (издательство Individuum). В 2020-м переехал из Москвы в Армению, втайне от родителей встал на воинский учёт и после двух недель боёв пропал без вести на 70 дней — разговор о жизни после событий книги.",
+    quote: "Попробуйте омлет с мёдом.",
+    location: "@rambal.koshe",
+    photographer: "@romanukyan",
+    pagesCount: 10
+  },
+  {
+    n: 2,
+    date: "5 мая 2025",
+    title: "Рубен Малаян",
+    handle: "@rubenmalayan",
+    role: "Каллиграф, художник и дизайнер",
+    excerpt: "О том, почему каллиграфия объединяет живопись и литературу, почему в кризис людям не хватает энергии на красивое и как через школу прививать любовь к эстетике армянского письма.",
+    quote: "Армянский — язык разговора с Богом (цитата Байрона).",
+    location: "Мастерская Рубена",
+    photographer: "@sergey_akopyan",
+    pagesCount: 10
+  },
+  {
+    n: 3,
+    date: "12 мая 2025",
+    title: "Карен Оганнисян",
+    handle: "@artetaas",
+    role: "Создатель Kap Community, организатор культурных мероприятий",
+    excerpt: "После школы переехал учиться в Германию, а в 2021-м вернулся и по-новому взглянул на Ереван — разговор о личной ответственности за город, свободе молодёжи, маркете Kap Community и силе командной работы.",
+    quote: "Капов.",
+    location: "@varpet.yerevan",
+    photographer: "@ad__photography",
+    pagesCount: 10
+  },
+  {
+    n: 4,
+    date: "19 мая 2025",
+    title: "Мариам Хачатрян",
+    handle: "@micromariam",
+    role: "Руководительница TUMO Studios",
+    excerpt: "Выросла в Тбилиси, жила в Москве и первой открыла микробизнес в гараже Еревана — разговор о TUMO Studios, сохранении аналоговых ремёсел, смелом новом поколении и защите исторического облика столицы.",
+    quote: "Меняйте то, что вам не нравится. Да.",
+    location: "@tumostudios",
+    photographer: "@sliver_y",
+    pagesCount: 10
+  },
+  {
+    n: 5,
+    date: "26 мая 2025",
+    title: "Эмма Марашлян",
+    handle: "@emma_marashlyan",
+    role: "Фотограф, дизайнер, основательница Marashlyan Photo Atelier",
+    excerpt: "В 2010 году вернулась в Ереван из Москвы и создала бренд, переосмысляющий армянскую культуру — разговор о передаче огня, а не пепла, воспитании насмотренности и работе без громких слов.",
+    quote: "Работайте. И меньше разбрасывайтесь словами.",
+    location: "@marashlyan_photo_atelier",
+    photographer: "@frg.le",
+    pagesCount: 10
+  },
+  {
+    n: 6,
+    date: "2 июня 2025",
+    title: "Maxwell",
+    handle: "@maxwellvarzhapetyan",
+    role: "Диджей, музыкальный продюсер и амбассадор рейв-культуры",
+    excerpt: "Откровенный разговор о «токсичной любви» к Еревану, силе андеграунда, сценическом альтер-эго, культурном мосте с Грузией и том, как музыка меняет даже самых скептичных слушателей.",
+    quote: "Нам, как нации, нужна любовь. Я хочу, чтобы армяне любили и принимали больше.",
+    location: "Дворики улицы Сарьяна",
+    photographer: "@haykphotography",
+    pagesCount: 10
+  },
+  {
+    n: 7,
+    date: "9 июня 2025",
+    title: "Астхик Самвелян",
+    handle: "@astghik_samvelyan",
+    role: "Художник, дизайнер, основательница музея Лусик Агулеци",
+    excerpt: "О сохранении культурной памяти и семейного наследия, диалоге между традиционными армянскими символами и современным искусством, а также о том, как оживлять музейное пространство.",
+    quote: "Настоящая культура живёт в деталях, которые мы передаём дальше.",
+    location: "Дом-музей Лусик Агулеци",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 8,
+    date: "16 июня 2025",
+    title: "Ваан Степанян",
+    handle: "@ste.pan.yan",
+    role: "Фотограф, куратор, основатель Rambalkoshe и арт-директор Woods",
+    excerpt: "25 лет в фотографии от Канн и The New York Times до создания PAN Photo Agency и комьюнити Rambalkoshe — разговор о «буферном» поколении 90-х, сохранении лесопарков и выходе из круга взаимного шейминга.",
+    quote: "Армяне — одни из лучших людей в мире.",
+    location: "@woods.center",
+    photographer: "@vanyaberezkin",
+    pagesCount: 10
+  },
+  {
+    n: 9,
+    date: "23 июня 2025",
+    title: "Диана Маленко",
+    handle: "@dianamalenko",
+    role: "Актриса театра и кино, телеведущая",
+    excerpt: "Воспоминания о переезде из Дилижана в 6 лет, дуальности Еревана, живом адреналине театральной сцены, честном кинематографе и о том, почему любовь должна стать осознанной работой.",
+    quote: "Любить друг друга по-настоящему — это глубокая ежедневная работа.",
+    location: "@dramatic_theatre",
+    photographer: "@karapetyan_photoworks",
+    pagesCount: 10
+  },
+  {
+    n: 10,
+    date: "30 июня 2025",
+    title: "Армен Есаянц",
+    handle: "@armenyesayants",
+    role: "Искусствовед, куратор, директор выставочной программы Центра искусств Гафесчян",
+    excerpt: "О том, как выстраивать диалог между мировым искусством и ереванским зрителем, зачем городу сильные кураторские проекты и как воспитывать культуру посещения выставок.",
+    quote: "Искусство учит нас задавать правильные вопросы самим себе.",
+    location: "Центр искусств Гафесчян",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 11,
+    date: "7 июля 2025",
+    title: "Марина Нушикян",
+    handle: "@marinanushikyan",
+    role: "Основательница ювелирного бренда NISSI",
+    excerpt: "О создании авторских украшений со смыслом, переосмыслении армянских форм и фактур в современном ювелирном искусстве и женском предпринимательстве в Ереване.",
+    quote: "В каждой детали должна чувствоваться история и тепло рук.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 12,
+    date: "14 июля 2025",
+    title: "Айк Мкртчян",
+    handle: "@hayk_mkrtch_yan",
+    role: "Блогер, сценарист",
+    excerpt: "О волонтёрстве с 15 лет в Канакер-Зейтуне, восьми годах в блогинге без гонки за охватами, нехватке свободы самовыражения и смелости честно спросить себя о собственном счастье.",
+    quote: "Вы чувствуете себя счастливыми? Если нет, копните глубже — там ответы.",
+    location: "@hayfilmcluster",
+    photographer: "@vanyaberezkin",
+    pagesCount: 10
+  },
+  {
+    n: 13,
+    date: "22 июля 2025",
+    title: "Артём Мкртчян",
+    handle: "@artemmkrtchyan",
+    role: "Сомелье, амбассадор винной культуры",
+    excerpt: "О возрождении армянского виноделия, автохтонных сортах винограда, культуре дегустации в Ереване и о том, как за бокалом вина раскрывается характер страны.",
+    quote: "Вино — это живая память земли и людей, которые за ней ухаживают.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 14,
+    date: "28 июля 2025",
+    title: "Ваче Товмасян",
+    handle: "@vachetovmasyan",
+    role: "Актёр, комик, сценарист и продюсер",
+    excerpt: "О пути в комедии и драме, эволюции армянского юмора, ответственности перед зрителем и молитве о мире и согласии для маленькой страны в большом мире.",
+    quote: "Нам нужен общий национальный взгляд и больше любви друг к другу.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 12
+  },
+  {
+    n: 15,
+    date: "5 августа 2025",
+    title: "Рима Абраамян",
+    handle: "@7lyam",
+    role: "Инфлюенсер, автор лайфстайл-проекта 7lyam",
+    excerpt: "О жизни между Москвой и Ереваном, запуске одного из первых городских блогов новой волны в 2017 году, выпуске стильного армянского мерча и уважении к сфере сервиса.",
+    quote: "Любите Армению безвозмездно. Делайте что-то ради неё и ничего не ждите взамен.",
+    location: "@panda.rooftop",
+    photographer: "@sergey_akopyan",
+    pagesCount: 10
+  },
+  {
+    n: 16,
+    date: "11 августа 2025",
+    title: "Мари Айрапетян",
+    handle: "@marihayrapetyan",
+    role: "Дизайнер одежды, основательница бренда MARIKO",
+    excerpt: "О создании локального бренда одежды с характером, работе с силуэтом и тканями, поиске собственного почерка в индустрии и развитии модного сообщества в Армении.",
+    quote: "Стиль рождается из внутренней свободы и уверенности в себе.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 17,
+    date: "18 августа 2025",
+    title: "Диана и Елена Серопян",
+    handle: "@seropyan_sisters",
+    role: "Основательницы авторского кафе и гастропроекта",
+    excerpt: "О семейном деле и сестринской поддержке, создании уютных городских мест со своей атмосферой, стандартах гостеприимства и любви к ереванской публике.",
+    quote: "Когда вкладываешь душу в каждую чашку и тарелку, гости это чувствуют.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 18,
+    date: "25 августа 2025",
+    title: "Лилиана Апроян",
+    handle: "@sovushka_muz",
+    role: "Создательница бренда SovushkaS Bags и певица",
+    excerpt: "От учёбы в Гнесинке и сцены до вирального успеха сумок из старинных армянских ковров, которые начала шить бабушка — разговор об опоре на культурные коды.",
+    quote: "Дерево растёт выше только тогда, когда знает свои корни.",
+    location: "@artkvartalyerevan",
+    photographer: "@vanyaberezkin",
+    pagesCount: 10
+  },
+  {
+    n: 20,
+    date: "8 сентября 2025",
+    title: "Жаклин Багдасарян",
+    handle: "@la.jako",
+    role: "Певица, хедлайнер проекта LADANIVA",
+    excerpt: "От Ехегнадзора и Беларуси до переезда во Францию и мировой сцены после «Евровидения» — разговор о мультикультурности, смешении мотивов и бытовой толерантности.",
+    quote: "Не бойтесь быть разными — именно в единстве разных людей наша сила.",
+    location: "Конд и «Двин»",
+    photographer: "@vanyaberezkin",
+    pagesCount: 10
+  },
+  {
+    n: 21,
+    date: "16 сентября 2025",
+    title: "Ася Саргизова",
+    handle: "@asyasargizova",
+    role: "Основательница My Project Events, генеральный продюсер фестиваля AREVOD",
+    excerpt: "О запуске масштабных культурных и музыкальных фестивалей в Армении, организации событий мирового уровня и создании точек притяжения для горожан и гостей страны.",
+    quote: "Большие события объединяют людей и задают новую планку для города.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 22,
+    date: "22 сентября 2025",
+    title: "Айк Ананян",
+    handle: "@hayk___ananyan",
+    role: "CEO Rien-à-Porter, основатель и креативный директор бренда Ananyan",
+    excerpt: "Воспоминания о Малом центре как одном общем дворе, путь от эскизов в тетрадях до создания женской обуви мирового уровня и синтез локального премиума с глобальным рынком.",
+    quote: "Нужно перестать не принимать друг друга в мирное время и научиться любить ближнего.",
+    location: "Rien-à-Porter и улицы Еревана",
+    photographer: "@sergey_akopyan",
+    pagesCount: 10
+  },
+  {
+    n: 23,
+    date: "29 сентября 2025",
+    title: "Гарегин Арутюнян (GaReggin)",
+    handle: "@gareggin",
+    role: "Художник",
+    excerpt: "О современном изобразительном искусстве, поиске собственного пластического языка, внутренних трансформациях художника и диалоге со зрителем через цвет и форму.",
+    quote: "Художник должен оставаться честным перед холстом и перед самим собой.",
+    location: "Ереван",
+    photographer: "Архив Voskey",
+    pagesCount: 10
+  },
+  {
+    n: 24,
+    date: "6 октября 2025",
+    title: "Ольга Меделян",
+    handle: "@olga_medelyan",
+    role: "Поэт и управляющий партнёр компании Maison Marom",
+    excerpt: "Философия «предпринимателя-художника», объединение локальных армянских дизайнеров с мировыми модными домами на платформе Rien-à-Porter и «теория фокуса» вместо баланса.",
+    quote: "Кроме чёрного есть и другие цвета.",
+    location: "@rienaporter_lifestyle",
+    photographer: "@sergey_akopyan",
+    pagesCount: 10
+  },
+  {
+    n: 25,
+    date: "13 октября 2025",
+    title: "Арам Унанян",
+    handle: "@aramo",
+    role: "Медиаменеджер и продюсер (Mtqaran)",
+    excerpt: "О переезде из Москвы в дедушкин дом в Арташате, личной ответственности за городскую среду, дискуссии вокруг «Каргин Ахордум» и неожиданных связях армянской и японской культур.",
+    quote: "Важно не давать сёлам пустеть и менять страну личным примером.",
+    location: "@polytech_armenia",
+    photographer: "@vanyaberezkin",
+    pagesCount: 12
+  }
+];
+
+const grid = document.getElementById('grid');
+const backdrop = document.getElementById('backdrop');
+const pages = document.getElementById('pages');
+const modalTitle = document.getElementById('modalTitle');
+const modalSub = document.getElementById('modalSub');
+const modalBadge = document.getElementById('modalBadge');
+const count = document.getElementById('count');
+const heading = document.getElementById('heading');
+const empty = document.getElementById('empty');
+
+let filter = 'Все материалы';
+
+function path(n, p) {
+  return `${n}/${String(p).padStart(2, '0')}.jpg`;
+}
+
+function render() {
+  const shown = (filter === 'Все материалы' || filter === 'Интервью') ? INTERVIEWS : [];
+  heading.textContent = filter;
+  count.textContent = shown.length ? `${shown.length} выпусков` : '';
+  empty.hidden = shown.length !== 0;
+  grid.hidden = shown.length === 0;
+
+  grid.innerHTML = shown.map(item => `
+    <article class="card" data-issue="${item.n}" tabindex="0" role="button" aria-label="Открыть выпуск ${item.n}">
+      <img class="cover" src="${path(item.n, 1)}" alt="Обложка выпуска № ${item.n} — ${item.title}" loading="lazy">
+      <div class="content">
+        <div>
+          <div class="meta">
+            <span class="badge">Интервью</span>
+            <span>Выпуск № ${item.n} · ${item.date}</span>
+          </div>
+          <h3>${item.title} (${item.handle})</h3>
+          <p class="role">${item.role}</p>
+          <p class="desc">${item.excerpt}</p>
+        </div>
+        <blockquote class="quote">«${item.quote}»</blockquote>
+        <div class="card-foot">
+          <span>${item.location}</span>
+          <span class="read">Читать полностью →</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openIssue(n) {
+  const item = INTERVIEWS.find(x => x.n === n);
+  if (!item) return;
+
+  modalBadge.textContent = 'Интервью';
+  modalTitle.textContent = `${item.title} (${item.handle})`;
+  modalSub.textContent = `Выпуск № ${item.n} · ${item.date} · ${item.role}`;
+
+  const slides = Array.from({ length: item.pagesCount }, (_, i) =>
+    `<figure><img src="${path(item.n, i + 1)}" alt="Выпуск ${item.n}, страница ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}"></figure>`
+  ).join('');
+
+  pages.innerHTML = `
+    <p>${item.excerpt}</p>
+    ${slides}
+    <blockquote class="quote"><strong>Финальная фраза:</strong> «${item.quote}»</blockquote>
+    <div class="modal-credits">Фото: ${item.photographer} · Локация: ${item.location}</div>
+  `;
+
+  backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeIssue() {
+  backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+  pages.innerHTML = '';
+}
+
+grid.addEventListener('click', e => {
+  const c = e.target.closest('[data-issue]');
+  if (c) openIssue(Number(c.dataset.issue));
+});
+
+grid.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-issue]')) {
+    e.preventDefault();
+    openIssue(Number(e.target.dataset.issue));
+  }
+});
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-filter]');
+  if (!b) return;
+  filter = b.dataset.filter;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+
+document.getElementById('close').addEventListener('click', closeIssue);
+backdrop.addEventListener('click', e => {
+  if (e.target === backdrop) closeIssue();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeIssue();
+});
+
+render();
+</script>
+</body>
+</html>
