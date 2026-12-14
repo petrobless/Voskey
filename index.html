@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+});
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOSKEY YEREVAN</title>
@@ -2948,6 +2954,8 @@ function openIssue(id) {
   `;
 
   backdrop.classList.add('open');
+  backdrop.scrollTop = 0;
+  pages.scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
 
