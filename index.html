@@ -839,6 +839,7 @@ footer{
   <span>© Voskey Yerevan</span>
   <a href="https://www.instagram.com/voskey_yerevan/" target="_blank" rel="noopener noreferrer" data-i18n="ig">instagram ↗</a>
 </div></footer>
+<script src="reading-i18n-v1.js"></script>
 
 <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <section class="modal">
@@ -1706,6 +1707,7 @@ function tCategory(cat) {
 
 function applyStaticTranslations() {
   const dict = I18N[lang];
+  document.getElementById('close').ariaLabel = {ru:'Закрыть',en:'Close',am:'Փակել'}[lang];
   document.documentElement.lang = lang === 'am' ? 'hy' : lang;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
@@ -2634,7 +2636,7 @@ const ITEM_TRANSLATIONS = {
       date: "Վերլուծություն",
       title: "Տուֆն ընդդեմ ապակու. Երևանի ժամանակակից կառուցապատումը",
       role: "Ճարտարապետ Կիրիլ Բալաշովի (@ar_ar_at_) հետ · 11 քարտ",
-      excerpt: "Երևանը քաղաք է, որտեղ տուֆից նրբաճաշակ կառույցները հարևանություն են անում ապակեպատ հրեշների հետ: Ժամանակակից հայկական կառուցապատման խնդրի շուրջ զրուցեցինք ճարտարապետ և АР_АР_АТ (@ar_ar_at_) ալիքի հեղինակ Կիրիլ Բալաշովի հետ: Խոսքը փոխանցում ենք նրան.",
+      excerpt: "Երևանը քաղաք է, որտեղ տուֆից նրբաճաշակ կառույցները հարևանություն են անում ապակեպատ հրեշների հետ: Ժամանակակից հայկական կառուցապատման խնդրի շուրջ զրուցեցինք ճարտարապետ և AR_AR_AT (@ar_ar_at_) ալիքի հեղինակ Կիրիլ Բալաշովի հետ: Խոսքը փոխանցում ենք նրան.",
       location: "Երևան",
       photographer: "@ar_ar_at_"
     },
@@ -2705,6 +2707,9 @@ function getLocalizedItem(item) {
   };
 }
 
+for (const [locale, titles] of Object.entries({"en":["A. Chilla","Ani Safaryan","Natalya Yeprikyan","Artur Lumen","yellowheart. (Lili Arakelyan)","Vardan Ulikhanyan"],"am":["A. Chilla","Անի Սաֆարյան","Նատալյա Եփրիկյան","Արթուր Lumen","yellowheart. (Լիլի Առաքելյան)","Վարդան Ուլիխանյան"]})) {
+  titles.forEach((title,i) => { ITEM_TRANSLATIONS[locale][46+i] = {title}; });
+}
 let filter = 'Интервью';
 
 const ALL_ITEMS = [
@@ -2920,16 +2925,30 @@ function issueIntro(item) {
   const label = labels[lang] || labels.ru;
   return `<aside class="interview-intro${article ? ' article-intro' : item.category === 'Подборки' ? ' review-intro' : ''}" aria-label="${label}"><span class="intro-label">${label}</span>${p.outerHTML}</aside>`;
 }
+function translateReading(id, source) {
+  const lines = typeof VOSKEY_TEXT !== 'undefined' && VOSKEY_TEXT[lang]?.[id];
+  if (!lines) return null;
+  let index = 0;
+  const html = source.replace(/alt="([^"]*)"|>([^<>]+)</g, (original, alt, text) => {
+    if (!/[а-яё]/i.test(alt || text)) return original;
+    const value = (lines[index++] || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    return alt !== undefined ? 'alt="' + value + '"' : '>' + value + '<';
+  });
+  return index === lines.length ? html : null;
+}
 function readingMarkup(item, slides) {
   const interview = item.category === 'Интервью';
   const content = item.id === "1" ? PILOT_BODY : READABLE[item.id];
   if (!content) return slides;
-  return `<article class="reading-body${interview ? ' interview-body' : item.category === 'Статьи' ? ' article-body' : item.category === 'Подборки' ? ' article-body review-body' : ''}" lang="ru">${content}</article>`;
+  const translated = lang !== 'ru' && translateReading(item.id, content);
+  return `<article class="reading-body${interview ? ' interview-body' : item.category === 'Статьи' ? ' article-body' : item.category === 'Подборки' ? ' article-body review-body' : ''}" lang="${translated ? document.documentElement.lang : 'ru'}">${translated || content}</article>`;
 }
 function openIssue(id) {
   const dict = I18N[lang];
   const rawItem = ALL_ITEMS.find(x => x.id === String(id));
   if (!rawItem) return;
+  backdrop.dataset.issue = rawItem.id;
   const item = getLocalizedItem(rawItem);
 
   const isInterview = item.category === 'Интервью';
@@ -3019,6 +3038,7 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
     applyStaticTranslations();
     render();
+    if (backdrop.classList.contains('open')) openIssue(backdrop.dataset.issue);
   });
 });
 
