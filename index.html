@@ -1546,7 +1546,7 @@ function renderFeatured(shown) {
     return;
   }
   const dict = I18N[lang];
-  const rawHero = filter === 'Интервью' ? shown[shown.length - 1] : shown[0];
+  const rawHero = shown[0];
   const hero = getLocalizedItem(rawHero);
   const isInterview = hero.category === 'Интервью';
   const isCollection = hero.category === 'Подборки';
@@ -2712,13 +2712,28 @@ for (const [locale, titles] of Object.entries({"en":["A. Chilla","Ani Safaryan",
 }
 let filter = 'Интервью';
 
-const ALL_ITEMS = [
+const coverMonths = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+function coverDateKey(item) {
+  const [day, month, year] = item.date.split(' ');
+  return Date.UTC(+year, coverMonths.indexOf(month), +day);
+}
+const datedInterviews = [
   ...INTERVIEWS.map(item => ({
     ...item,
     id: String(item.n),
     category: 'Интервью'
   })),
-  ...[{"id":"46","n":46,"category":"Интервью","title":"A. Chilla","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""},{"id":"47","n":47,"category":"Интервью","title":"Ани Сафарян","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""},{"id":"48","n":48,"category":"Интервью","title":"Наталья Еприкян","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""},{"id":"49","n":49,"category":"Интервью","title":"Артур Lumen","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""},{"id":"50","n":50,"category":"Интервью","title":"yellowheart. (Лили Аракелян)","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""},{"id":"51","n":51,"category":"Интервью","title":"Вардан Улиханян","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""}],
+  ...[{"id":"46","n":46,"category":"Интервью","title":"A. Chilla","pagesCount":12,"date":"","role":"","excerpt":"","location":"","photographer":""},{"id":"47","n":47,"category":"Интервью","title":"Ани Сафарян","pagesCount":12,"date":"30 марта 2026","role":"","excerpt":"","location":"","photographer":""},{"id":"48","n":48,"category":"Интервью","title":"Наталья Еприкян","pagesCount":12,"date":"6 апреля 2026","role":"","excerpt":"","location":"","photographer":""},{"id":"49","n":49,"category":"Интервью","title":"Артур Lumen","pagesCount":12,"date":"13 апреля 2026","role":"","excerpt":"","location":"","photographer":""},{"id":"50","n":50,"category":"Интервью","title":"yellowheart. (Лили Аракелян)","pagesCount":12,"date":"20 апреля 2026","role":"","excerpt":"","location":"","photographer":""},{"id":"51","n":51,"category":"Интервью","title":"Вардан Улиханян","pagesCount":12,"date":"27 апреля 2026","role":"","excerpt":"","location":"","photographer":""}],
+];
+const byDate = datedInterviews.filter(item => item.date)
+  .sort((a,b) => coverDateKey(b) - coverDateKey(a) || b.n - a.n);
+// Keep undated covers in issue sequence without inventing a publication date.
+for (const item of datedInterviews.filter(item => !item.date)) {
+  const next = byDate.findIndex(other => other.n < item.n);
+  byDate.splice(next < 0 ? byDate.length : next, 0, item);
+}
+const ALL_ITEMS = [
+  ...byDate,
   ...REPORTAGES,
   ...COLLECTIONS
 ];
