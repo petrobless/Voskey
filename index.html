@@ -780,13 +780,6 @@ footer{
 <div class="topbar">
   <div class="container topbar-inner">
     <div class="topbar-left">
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="ru">RU</button>
-        <span class="lang-sep">/</span>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <span class="lang-sep">/</span>
-        <button type="button" class="lang-btn" data-lang="am">AM</button>
-      </div>
     </div>
     <span class="topbar-center" data-i18n="tagline">АРМЯНСКОЕ КУЛЬТУРНОЕ МЕДИА</span>
     <div class="topbar-right">
@@ -839,7 +832,7 @@ footer{
   <span>© Voskey Yerevan</span>
   <a href="https://www.instagram.com/voskey_yerevan/" target="_blank" rel="noopener noreferrer" data-i18n="ig">instagram ↗</a>
 </div></footer>
-<script src="reading-i18n-v1.js"></script>
+
 
 <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <section class="modal">
@@ -1582,7 +1575,7 @@ function renderFeatured(shown) {
 
 
 
-let lang = 'ru';
+const lang = 'ru';
 
 const I18N = {
   ru: {
@@ -3032,25 +3025,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeIssue();
 });
 
-
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    lang = btn.dataset.lang;
-    try { localStorage.setItem('voskey_lang', lang); } catch (_) {}
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
-    applyStaticTranslations();
-    render();
-    if (backdrop.classList.contains('open')) openIssue(backdrop.dataset.issue);
-  });
-});
-
-try {
-  const savedLang = localStorage.getItem('voskey_lang');
-  if (savedLang && I18N[savedLang]) {
-    lang = savedLang;
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  }
-} catch (_) {}
 
 applyStaticTranslations();
 render();
