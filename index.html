@@ -2908,7 +2908,7 @@ function renderVideos(){
   empty.hidden = !!videos.length;
   grid.innerHTML = videos.map(v => `
     <article class="card reel-card" tabindex="0" role="button" data-id="reel-${v.code}" aria-label="Смотреть видео — ${v.title}">
-      <div class="reel-poster"><img src="reel-cache/${v.code}.jpg" loading="lazy" alt=""><span>▶  ${v.time}</span></div>
+      <div class="reel-poster"><img src="reel-cache/${v.code}.jpg" loading="lazy" alt=""><span>${v.time}</span></div>
       <div class="content"><div class="meta"><span class="badge">Видео</span><span>${v.date}</span></div><h3>${v.title}</h3></div>
     </article>`).join('');
 }
