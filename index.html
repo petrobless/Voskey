@@ -791,7 +791,7 @@ footer{
 .reel-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 /* Portrait viewer */
 .backdrop.player-open{
-  background:rgba(12,12,13,.96);color:white;overflow:hidden;
+  background:#101011;color:white;overflow:hidden;
   padding:max(8px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom));
   height:100dvh;box-sizing:border-box;align-items:center;
 }
@@ -808,38 +808,30 @@ footer{
 .player-open .close{color:white;background:#ffffff16;border:none;border-radius:50%;width:40px;height:40px;font-size:25px}
 .player-open .close:hover{background:#ffffff30}
 .player-open .pages{display:block;overflow:hidden;padding:0;width:100%;flex:none}
-.player-open .frame{position:relative;overflow:hidden;aspect-ratio:9/16;background:#111;border-radius:10px}
+.player-open .frame{position:relative;overflow:hidden;overflow:clip;aspect-ratio:9/16;background:#101011;border-radius:10px}
 .player-open iframe{display:block;position:absolute;border:0;max-width:none}
 /* Instagram places 9:16 footage inside a 4:5 media area below its 54px header. */
-.player-open:not(.show-post) iframe{
-  width:142.222222%;height:calc(100% + 400px);left:50%;transform:translateX(-50%);top:-54px
+/* Keep the post footer outside the visible frame, including at fractional zoom. */
+.player-open .frame iframe{
+  width:calc(142.222222% + 6px);height:calc(100% + 480px);
+  left:50%;transform:translateX(-50%);top:-57px
 }
-.player-open.show-post .frame{overflow:auto;background:white;overscroll-behavior:contain}
-.player-open.show-post iframe{width:100%;height:calc(70.3125% + 310px);inset:0}
-.player-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 10px;flex:none}
-.player-tools button,.player-tools a{line-height:1.2;font-family:inherit;font-size:13px;font-weight:500;
-  background:none;color:#eee;border:0;padding:13px 0;cursor:pointer;text-decoration:none}
-.player-tools button:hover,.player-tools a:hover{color:white;text-decoration:underline}
-@media(min-width:760px) and (min-height:560px), (orientation:landscape) and (min-width:500px){
-  .player-open .modal{
-    --film:min(calc((100dvh - 32px)*.5625),54vw);
-    width:calc(var(--film) + clamp(225px,28vw,330px));display:grid;
-    grid-template-columns:var(--film) 1fr;grid-template-rows:1fr auto;
-    background:#1b1b1d;border-radius:14px;overflow:hidden;
+.player-tools{display:flex;justify-content:center;align-items:center;flex:none}
+.player-tools .original{
+  display:block;padding:13px 10px;line-height:18px;text-align:center;
+  font-size:13px;font-weight:500;color:#bdbdc2;text-decoration:none;background:none
+}
+.player-tools .original:hover,.player-tools .original:focus-visible{color:#fff}
+@media (max-height:520px){
+  .player-open .modal{width:min(100%,calc((100dvh - 106px)*.5625))}
+  .player-open .modalhead{min-height:40px;padding:0 0 4px;gap:4px}
+  .player-open .modalhead>div{min-width:0}
+  .player-open #modalTitle,.player-open #modalSub{
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px
   }
-  .player-open .pages{grid-area:1/1/3/2}
-  .player-open .frame{border-radius:0}
-  .player-open .modalhead{grid-area:1/2;position:relative;align-items:flex-end;padding:20px}
-  .player-open .close{position:absolute;right:14px;top:14px}
-  .player-open #modalTitle{font-size:clamp(23px,3vw,38px)}
-  .player-open #modalSub{margin-top:12px;font-size:13px}
-  .player-open #modalBadge{display:block;color:#bbb;margin-bottom:12px}
-  .player-tools{grid-area:2/2;flex-direction:column;align-items:start;gap:0;margin:0 20px 10px;padding:0;border-top:1px solid #ffffff26}
-}
-@media(max-height:440px) and (orientation:landscape){
- .player-open #modalBadge{display:none}
- .player-open .modalhead{padding:10px 20px}
- .player-tools button,.player-tools a{padding:8px 0}
+  .player-open #modalSub{font-size:10px;margin-top:2px}
+  .player-open .close{width:32px;height:32px}
+  .player-tools .original{padding:7px 0;font-size:12px}
 }
 </style>
 </head>
@@ -2927,24 +2919,16 @@ function openVideo(v) {
   modalTitle.textContent = v.title.split(' · ')[0];
   modalBadge.textContent = 'Видео';
   modalSub.textContent = v.date+' · '+v.time;
-  pages.innerHTML = `<div class="frame"><iframe title="Instagram — ${v.title}" src="${url}embed/" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  pages.innerHTML = `<div class="frame"><iframe scrolling="no" aria-label="Instagram — ${v.title}" src="${url}embed/" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
   const link=document.createElement('a');
   link.href=url;
   link.target='_blank';
   link.rel='noopener noreferrer';
   link.className='original';
-  link.textContent='Открыть в Instagram ↗';
+  link.textContent='Открыть в Instagram';
   const tools = document.createElement('div');
   tools.className = 'player-tools';
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.textContent = 'Вся публикация';
-  toggle.onclick = () => {
-    const full = backdrop.classList.toggle('show-post');
-    pages.querySelector('.frame').scrollTop = 0;
-    toggle.textContent = full ? 'Только видео' : 'Вся публикация';
-  };
-  tools.append(toggle,link);
+  tools.append(link);
   pages.after(tools);
   backdrop.classList.add('open','player-open');
   pages.scrollTop = backdrop.scrollTop = 0;
@@ -3114,7 +3098,7 @@ function openIssue(id) {
 }
 
 function closeIssue() {
-  backdrop.classList.remove('open','player-open','show-post');
+  backdrop.classList.remove('open','player-open');
   backdrop.querySelector('.player-tools')?.remove();
   if (videoTrigger) {
     videoTrigger.focus({preventScroll:true});
