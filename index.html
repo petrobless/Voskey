@@ -783,7 +783,22 @@ footer{
 </style><style>
 .pages .article-body figure.clean-shot{display:block;position:relative;overflow:hidden;width:100%;max-width:none;padding:0}
 .pages .article-body figure.clean-shot img{position:absolute;display:block;max-width:none;height:auto;margin:0}
-</style><style>.backdrop .modal-head,.backdrop #modalTitle,.backdrop #modalSub,.backdrop .pages,.backdrop .pages :is(h3,p,li,blockquote,span){-webkit-user-select:text;user-select:text}</style></head>
+</style><style>.backdrop .modal-head,.backdrop #modalTitle,.backdrop #modalSub,.backdrop .pages,.backdrop .pages :is(h3,p,li,blockquote,span){-webkit-user-select:text;user-select:text}</style><style>
+.reel-poster{display:block;position:relative;background:#161616;overflow:hidden}
+.reel-poster img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+.reel-poster span{position:absolute;bottom:12px;right:12px;color:white;background:#111d;padding:5px 9px;font:600 13px/1.3 sans-serif;border-radius:4px}
+.reel-card h3{margin:10px 0 0;font-size:clamp(24px,2.2vw,34px);line-height:1.1}
+.reel-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.player-open .modal{width:min(100%,max(350px,calc((100dvh - 220px)*.5625)));padding:8px}
+.player-open .modalhead{align-items:center;padding:0 0 6px}
+.player-open #modalTitle{font-size:21px;line-height:1.1}
+.player-open .pages{display:block;overflow:auto;padding:0}
+.player-open iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;border:none}
+.player-open .frame{padding-bottom:108px;position:relative;aspect-ratio:9/16;box-sizing:content-box}
+.player-open .frame iframe{position:absolute;inset:0;height:100%}
+.player-open .original{display:block;text-align:center;padding:10px 0 4px;color:inherit;font-size:14px}
+</style>
+</head>
 <body>
 <div class="topbar">
   <div class="container topbar-inner">
@@ -2847,7 +2862,42 @@ function initCarousels(root) {
   });
 }
 
+const videos = [{"code": "DhdTg6boIE9", "date": "27 декабря 2026", "title": "Voskey Kiraki · 27 декабря", "time": "2:07"}, {"code": "DhawEZQI5KI", "date": "26 декабря 2026", "title": "MITCHATTE. Одежда со смыслом", "time": "0:58"}, {"code": "Dhaeeroo8n4", "date": "26 декабря 2026", "title": "Новогодняя вечеринка в Sirius", "time": "0:39"}, {"code": "DhVn7VlovVr", "date": "24 декабря 2026", "title": "DUDES. Барбершоп в Ереване", "time": "1:03"}, {"code": "DhQu_SxIyEf", "date": "22 декабря 2026", "title": "Подарочные боксы Dalma", "time": "1:01"}, {"code": "DhPe6J-ItiQ", "date": "22 декабря 2026", "title": "Danny Home. Всё для дома", "time": "1:14"}, {"code": "DhK4pSPIW8-", "date": "20 декабря 2026", "title": "Voskey Kiraki · 20 декабря", "time": "1:45"}, {"code": "DhGMrTjIK51", "date": "18 декабря 2026", "title": "Новая коллекция Levi’s", "time": "0:46"}, {"code": "DhDkTaThSzb", "date": "17 декабря 2026", "title": "Мясной ресторан The БЫК", "time": "1:04"}, {"code": "Dg-Q9dOIgTl", "date": "15 декабря 2026", "title": "MOTTIF. Украшения ручной работы", "time": "0:57"}, {"code": "Dg5HQVpI1LR", "date": "13 декабря 2026", "title": "Voskey Kiraki · 13 декабря", "time": "1:26"}, {"code": "Dgz-9ZzI3kA", "date": "11 декабря 2026", "title": "AVANTA. Центр эстетической медицины", "time": "1:14"}];
+let videoTrigger;
+function renderVideos(){
+  heading.textContent = I18N[lang].tab_video;
+  count.textContent = videos.length + ' видео';
+  renderFeatured([]);
+  grid.hidden = !videos.length;
+  empty.hidden = !!videos.length;
+  grid.innerHTML = videos.map(v => `
+    <article class="card reel-card" tabindex="0" role="button" data-id="reel-${v.code}" aria-label="Смотреть видео — ${v.title}">
+      <div class="reel-poster"><img src="reel-cache/${v.code}.jpg" loading="lazy" alt=""><span>▶  ${v.time}</span></div>
+      <div class="content"><div class="meta"><span class="badge">Видео</span><span>${v.date}</span></div><h3>${v.title}</h3></div>
+    </article>`).join('');
+}
+function openVideo(v) {
+  videoTrigger = grid.querySelector('[data-id="reel-'+v.code+'"]');
+  const url = 'https://www.instagram.com/reel/'+v.code+'/';
+  backdrop.dataset.issue = 'reel-'+v.code;
+  modalTitle.textContent = v.title;
+  modalBadge.textContent = 'Видео';
+  modalSub.textContent = v.date+' · '+v.time;
+  pages.innerHTML = `<div class="frame"><iframe title="Instagram — ${v.title}" src="${url}embed/" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+  const link=document.createElement('a');
+  link.href=url;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.className='original';
+  link.textContent='Открыть в Instagram ↗';
+  pages.after(link);
+  backdrop.classList.add('open','player-open');
+  pages.scrollTop = backdrop.scrollTop = 0;
+  document.body.style.overflow='hidden';
+  document.getElementById('close').focus({preventScroll:true});
+}
 function render() {
+  if (filter === 'Видео') return renderVideos();
   const dict = I18N[lang];
   const shown = filter === 'Все материалы'
     ? ALL_ITEMS
@@ -2969,6 +3019,11 @@ function readingMarkup(item, slides) {
   return `<article class="reading-body${interview ? ' interview-body' : item.reviewLayout ? ' article-body review-body' : item.category === 'Статьи' ? ' article-body' : ''}" lang="${translated ? document.documentElement.lang : 'ru'}">${translated || content}</article>`;
 }
 function openIssue(id) {
+  if (String(id).startsWith('reel-')) {
+    const video = videos.find(v => 'reel-'+v.code === id);
+    if (video) openVideo(video);
+    return;
+  }
   const dict = I18N[lang];
   const rawItem = ALL_ITEMS.find(x => x.id === (String(id) === 'p3' ? 'a295' : String(id)));
   if (!rawItem) return;
@@ -3004,7 +3059,12 @@ function openIssue(id) {
 }
 
 function closeIssue() {
-  backdrop.classList.remove('open');
+  backdrop.classList.remove('open','player-open');
+  backdrop.querySelector('.original')?.remove();
+  if (videoTrigger) {
+    videoTrigger.focus({preventScroll:true});
+    videoTrigger = null;
+  }
   document.body.style.overflow = '';
   pages.innerHTML = '';
   if (activeModalKeyHandler) {
